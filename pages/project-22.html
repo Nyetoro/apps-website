@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive E-Commerce - Project Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-hero {
+            background: var(--hero-bg);
+            color: white;
+            padding: 4rem 0;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .project-image {
+            border-radius: 1rem;
+            box-shadow: 0 10px 40px var(--shadow-color);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .project-section {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            border-radius: 1rem;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            animation: slideUp 0.8s ease-out;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .project-section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .project-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .feature-card h5 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section .btn {
+            margin: 0.5rem;
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-section .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            transition: var(--transition);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="bi bi-code-square"></i> DevPortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+                <button id="themeToggle" class="theme-toggle ms-3" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Back Link -->
+    <div class="container mt-4">
+        <a href="../index.html#projects" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Projects
+        </a>
+    </div>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-5 fw-bold mb-3">Responsive E-Commerce Platform</h1>
+                    <p class="lead mb-4">A modern, fully responsive e-commerce solution built with Bootstrap 5 and JavaScript. Features include product filtering, shopping cart, and checkout process.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-light btn-lg">View Live Demo</a>
+                        <a href="https://github.com" target="_blank" class="btn btn-outline-light btn-lg">GitHub Repo</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db13?auto=format&fit=crop&w=600&q=80" alt="E-Commerce Project" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <div class="container py-5">
+        <!-- Overview -->
+        <div class="project-section">
+            <h2><i class="bi bi-file-earmark-text"></i> Project Overview</h2>
+            <p>This project demonstrates my proficiency in building responsive, user-friendly web applications. The e-commerce platform showcases modern web development practices including:</p>
+            <ul>
+                <li>Responsive design that works seamlessly on all devices</li>
+                <li>Dynamic product filtering and search functionality</li>
+                <li>Shopping cart with local storage persistence</li>
+                <li>Smooth animations and transitions</li>
+                <li>Clean, maintainable code structure</li>
+            </ul>
+        </div>
+
+        <!-- Technologies -->
+        <div class="project-section">
+            <h2><i class="bi bi-tools"></i> Technologies Used</h2>
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Bootstrap 5</span>
+                <span class="tech-badge">Git</span>
+                <span class="tech-badge">REST API</span>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="project-section">
+            <h2><i class="bi bi-star"></i> Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h5><i class="bi bi-phone"></i> Responsive Design</h5>
+                    <p>Optimized for mobile, tablet, and desktop devices with Bootstrap's grid system</p>
+                </div>
+                <div class="feature-card">
+                    <h5><i class="bi bi-search"></i> Product Search</h5>
+                    <p>Advanced filtering and search functionality for easy product discovery</p>
+                </div>
+                <div class="feature-card">
+                    <h5><i class="bi bi-cart"></i> Shopping Cart</h5>
+                    <p>Full-featured cart with persistent storage using browser localStorage</p>
+                </div>
+                <div class="feature-card">
+                    <h5><i class="bi bi-speedometer"></i> Performance</h5>
+                    <p>Optimized loading times and smooth animations for better UX</p>
+                </div>
+                <div class="feature-card">
+                    <h5><i class="bi bi-palette"></i> Modern UI</h5>
+                    <p>Clean, modern design with attention to user experience details</p>
+                </div>
+                <div class="feature-card">
+                    <h5><i class="bi bi-code"></i> Clean Code</h5>
+                    <p>Well-organized, commented code following best practices</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screenshots Gallery -->
+        <div class="project-section">
+            <h2><i class="bi bi-image"></i> Project Screenshots</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db13?auto=format&fit=crop&w=500&q=80" alt="Homepage">
+                    <div class="p-3">
+                        <h6>Homepage</h6>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80" alt="Product Catalog">
+                    <div class="p-3">
+                        <h6>Product Catalog</h6>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1556740750-a3b1b6b3b2b6?auto=format&fit=crop&w=500&q=80" alt="Shopping Cart">
+                    <div class="p-3">
+                        <h6>Shopping Cart</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenges & Solutions -->
+        <div class="project-section">
+            <h2><i class="bi bi-lightbulb"></i> Challenges & Solutions</h2>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5 class="text-primary">Challenge 1: Responsive Layout</h5>
+                    <p><strong>Solution:</strong> Utilized Bootstrap's flexible grid system and custom CSS media queries to ensure seamless responsiveness across all device sizes.</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <h5 class="text-primary">Challenge 2: Data Persistence</h5>
+                    <p><strong>Solution:</strong> Implemented browser localStorage to save cart items, allowing users to return and continue shopping.</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <h5 class="text-primary">Challenge 3: Performance</h5>
+                    <p><strong>Solution:</strong> Optimized images, minimized CSS/JS, and implemented lazy loading for better page load times.</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <h5 class="text-primary">Challenge 4: User Experience</h5>
+                    <p><strong>Solution:</strong> Added smooth transitions, hover effects, and intuitive navigation to enhance overall UX.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Interested in this Project?</h2>
+            <p class="mb-3">Feel free to explore the code on GitHub or contact me for more information about my work.</p>
+            <div>
+                <a href="https://github.com" target="_blank" class="btn btn-light">
+                    <i class="bi bi-github"></i> View on GitHub
+                </a>
+                <a href="../index.html#contact" class="btn btn-outline-light">
+                    <i class="bi bi-envelope"></i> Get in Touch
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevPortfolio. All rights reserved. | Built with Bootstrap, CSS & JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ===== Dark Mode Toggle =====
+        function initThemeToggle() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Check for saved theme preference or default to light mode
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            
+            // Update icon based on current theme
+            updateThemeIcon(currentTheme, themeIcon);
+            
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme, themeIcon);
+                
+                // Add a subtle animation to the toggle button
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        }
+
+        function updateThemeIcon(theme, iconElement) {
+            if (theme === 'dark') {
+                iconElement.className = 'bi bi-sun-fill';
+            } else {
+                iconElement.className = 'bi bi-moon-fill';
+            }
+        }
+
+        // Add animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize theme toggle
+            initThemeToggle();
+            
+            const sections = document.querySelectorAll('.project-section, .gallery-item');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    section.style.transition = 'all 0.6s ease-out';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

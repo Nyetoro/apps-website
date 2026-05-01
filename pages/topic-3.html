@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development - Topics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            background: var(--nav-bg);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: var(--transition);
+        }
+
+        .topic-header {
+            background: var(--hero-bg);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            transition: var(--transition);
+        }
+
+        .topic-header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .topic-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .content-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .card-body h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .card-body p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-custom {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .btn-secondary-custom {
+            background: var(--card-bg);
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary-custom:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .topic-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .topic-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .topic-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .topic-box h4 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .topic-box p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .related-topics {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+        }
+
+        .related-topics h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .related-link {
+            display: inline-block;
+            margin: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: #667eea;
+            border-radius: 2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            transition: var(--transition);
+        }
+
+        .breadcrumb-custom {
+            background: transparent;
+            padding: 1rem 0;
+        }
+
+        .breadcrumb-custom a {
+            color: #667eea;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .breadcrumb-custom a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="bi bi-code-square"></i> DevPortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                </ul>
+                <button id="themeToggle" class="theme-toggle ms-3" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-4">
+        <nav class="breadcrumb-custom">
+            <a href="../index.html"><i class="bi bi-house"></i> Home</a>
+            <span class="mx-2">/</span>
+            <span class="text-muted">Web Development</span>
+        </nav>
+    </div>
+
+    <!-- Topic Header -->
+    <section class="topic-header">
+        <div class="container">
+            <h1><i class="bi bi-globe"></i> Web Development Fundamentals</h1>
+            <p>Master the essential technologies and concepts for building modern web applications</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- Introduction Card -->
+        <div class="content-card">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80" alt="Web Development" class="card-image">
+            <div class="card-body">
+                <h3><i class="bi bi-code-slash"></i> What is Web Development?</h3>
+                <p>Web development encompasses the work involved in building and maintaining websites and web applications. It includes both front-end (client-side) and back-end (server-side) development, using various programming languages, frameworks, and tools.</p>
+                <div class="btn-group-custom">
+                    <a href="topic-2.html" class="btn-custom btn-primary-custom">
+                        <i class="bi bi-arrow-right"></i> Learn More
+                    </a>
+                    <a href="../index.html#projects" class="btn-custom btn-secondary-custom">
+                        <i class="bi bi-briefcase"></i> View Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topics Grid -->
+        <h2 class="text-center mb-5 mt-5" style="color: #333;">Key Topics</h2>
+        <div class="topics-grid">
+            <div class="topic-box" onclick="navigateTo('topic-2.html')">
+                <div class="topic-icon"><i class="bi bi-filetype-html"></i></div>
+                <h4>HTML Basics</h4>
+                <p>Structure and semantic markup for building web pages</p>
+                <a href="topic-2.html" class="btn-custom btn-primary-custom" style="margin-top: auto;">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="topic-box" onclick="navigateTo('topic-3.html')">
+                <div class="topic-icon"><i class="bi bi-filetype-css"></i></div>
+                <h4>CSS Styling</h4>
+                <p>Design and layout with cascading stylesheets</p>
+                <a href="topic-3.html" class="btn-custom btn-primary-custom">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="topic-box" onclick="navigateTo('topic-2.html')">
+                <div class="topic-icon"><i class="bi bi-braces"></i></div>
+                <h4>JavaScript</h4>
+                <p>Interactive functionality and dynamic content</p>
+                <a href="topic-2.html" class="btn-custom btn-primary-custom">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="topic-box" onclick="navigateTo('topic-4.html')">
+                <div class="topic-icon"><i class="bi bi-bootstrap"></i></div>
+                <h4>Bootstrap Framework</h4>
+                <p>Responsive design with Bootstrap 5</p>
+                <a href="topic-4.html" class="btn-custom btn-primary-custom">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="topic-box" onclick="navigateTo('topic-5.html')">
+                <div class="topic-icon"><i class="bi bi-phone"></i></div>
+                <h4>Responsive Design</h4>
+                <p>Mobile-first approach to web development</p>
+                <a href="topic-5.html" class="btn-custom btn-primary-custom">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="topic-box" onclick="navigateTo('topic-6.html')">
+                <div class="topic-icon"><i class="bi bi-palette"></i></div>
+                <h4>UI/UX Design</h4>
+                <p>Creating beautiful and user-friendly interfaces</p>
+                <a href="topic-6.html" class="btn-custom btn-primary-custom">
+                    Explore <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Related Topics Section -->
+        <div class="related-topics">
+            <h3><i class="bi bi-link-45deg"></i> Related Topics</h3>
+            <div>
+                <a href="topic-6.html" class="related-link">Node.js</a>
+                <a href="topic-7.html" class="related-link">Express.js</a>
+                <a href="topic-8.html" class="related-link">REST APIs</a>
+                <a href="topic-9.html" class="related-link">Databases</a>
+                <a href="topic-10.html" class="related-link">Git & GitHub</a>
+                <a href="topic-11.html" class="related-link">Performance Optimization</a>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="content-card">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Start Learning" class="card-image">
+            <div class="card-body">
+                <h3><i class="bi bi-mortarboard"></i> Ready to Learn?</h3>
+                <p>Explore my projects to see these concepts in action. Each project demonstrates real-world application of web development principles and best practices.</p>
+                <div class="btn-group-custom">
+                    <a href="../index.html#projects" class="btn-custom btn-primary-custom">
+                        <i class="bi bi-collection"></i> View All Projects
+                    </a>
+                    <a href="../index.html#contact" class="btn-custom btn-secondary-custom">
+                        <i class="bi bi-envelope"></i> Get in Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevPortfolio. All rights reserved.</p>
+            <p><small>Back to <a href="../index.html" style="color: #667eea;">Home</a></small></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ===== Dark Mode Toggle =====
+        function initThemeToggle() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            // Check for saved theme preference or default to light mode
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            
+            // Update icon based on current theme
+            updateThemeIcon(currentTheme, themeIcon);
+            
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme, themeIcon);
+                
+                // Add a subtle animation to the toggle button
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        }
+
+        function updateThemeIcon(theme, iconElement) {
+            if (theme === 'dark') {
+                iconElement.className = 'bi bi-sun-fill';
+            } else {
+                iconElement.className = 'bi bi-moon-fill';
+            }
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        // Add scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize theme toggle
+            initThemeToggle();
+            
+            const cards = document.querySelectorAll('.content-card, .topic-box');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Track page visits
+        window.addEventListener('load', function() {
+            fetch('/api/activity', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 'page_visit',
+                    details: {
+                        page: 'Web Development Topic',
+                        title: document.title
+                    }
+                })
+            }).catch(err => console.log('Activity logged locally'));
+        });
+    </script>
+</body>
+</html>

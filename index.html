@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPortfolio - Junior Web Developer</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional portfolio of a Junior Web Developer showcasing 30 innovative projects, modern web development skills, and expertise in HTML, CSS, JavaScript, and Bootstrap.">
+    <meta name="keywords" content="web developer, junior developer, portfolio, HTML, CSS, JavaScript, Bootstrap, React, Node.js, web development projects">
+    <meta name="author" content="Junior Web Developer">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="DevPortfolio - Junior Web Developer">
+    <meta property="og:description" content="Professional portfolio showcasing 30 innovative web development projects and modern technologies.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80">
+    <meta property="og:url" content="https://yourwebsite.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DevPortfolio - Junior Web Developer">
+    <meta name="twitter:description" content="Professional portfolio showcasing 30 innovative web development projects.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div id="welcomePopup" class="welcome-popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Welcome to DevPortfolio</h2>
+                <button class="popup-close" onclick="closeWelcomePopup()">×</button>
+            </div>
+            <div class="popup-body">
+                <p>Explore my digital portfolio featuring 30 innovative projects and expertise in modern web development.</p>
+                <button class="btn btn-primary btn-lg" onclick="closeWelcomePopup()">Start Exploring</button>
+            </div>
+        </div>
+    </div>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-code-square"></i> DevPortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <button id="themeToggle" class="theme-toggle ms-3" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section id="home" class="hero-section">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-lg-6 fade-in">
+                    <h1 class="display-4 fw-bold mb-4">Hi, I'm a Junior Web Developer</h1>
+                    <p class="lead text-muted mb-4">Passionate about creating beautiful, responsive, and user-friendly web applications with modern technologies.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#projects" class="btn btn-primary btn-lg hover-lift">View My Work</a>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg hover-lift">Get in Touch</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-4 shadow-lg" alt="Developer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="projects" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 section-title">30 Featured Projects & Topics</h2>
+            
+            
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db13?auto=format&fit=crop&w=500&q=80" alt="E-Commerce Platform">
+                            <div class="project-overlay">
+                                <a href="pages/project-1.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Responsive E-Commerce</h5>
+                            <p class="text-muted small">Modern shopping experience with Bootstrap grid system</p>
+                            <div class="tags">
+                                <span class="badge bg-primary">Bootstrap</span>
+                                <span class="badge bg-success">Responsive</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&q=80" alt="Task Manager">
+                            <div class="project-overlay">
+                                <a href="pages/project-2.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Task Management App</h5>
+                            <p class="text-muted small">JavaScript-powered productivity application</p>
+                            <div class="tags">
+                                <span class="badge bg-success">JavaScript</span>
+                                <span class="badge bg-info">Interactive</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?auto=format&fit=crop&w=500&q=80" alt="Weather App">
+                            <div class="project-overlay">
+                                <a href="pages/project-3.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Real-time Weather App</h5>
+                            <p class="text-muted small">API integration with live weather data</p>
+                            <div class="tags">
+                                <span class="badge bg-warning">API</span>
+                                <span class="badge bg-info">Real-time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=500&q=80" alt="Portfolio">
+                            <div class="project-overlay">
+                                <a href="pages/project-4.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Personal Portfolio Site</h5>
+                            <p class="text-muted small">Showcase of skills with smooth animations</p>
+                            <div class="tags">
+                                <span class="badge bg-primary">CSS</span>
+                                <span class="badge bg-secondary">Animation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=500&q=80" alt="Social Feed">
+                            <div class="project-overlay">
+                                <a href="pages/project-5.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Social Media Feed</h5>
+                            <p class="text-muted small">Interactive feed with likes and comments</p>
+                            <div class="tags">
+                                <span class="badge bg-danger">React</span>
+                                <span class="badge bg-info">Dynamic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=500&q=80" alt="Blog">
+                            <div class="project-overlay">
+                                <a href="pages/project-6.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Blog Platform</h5>
+                            <p class="text-muted small">Full-stack blogging application</p>
+                            <div class="tags">
+                                <span class="badge bg-success">Node.js</span>
+                                <span class="badge bg-warning">Database</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?auto=format&fit=crop&w=500&q=80" alt="Fitness">
+                            <div class="project-overlay">
+                                <a href="pages/project-7.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Fitness Tracker</h5>
+                            <p class="text-muted small">Health and workout monitoring application</p>
+                            <div class="tags">
+                                <span class="badge bg-info">Chart.js</span>
+                                <span class="badge bg-success">Data</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&q=80" alt="Chat">
+                            <div class="project-overlay">
+                                <a href="pages/project-8.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Real-time Chat App</h5>
+                            <p class="text-muted small">WebSocket-based messaging system</p>
+                            <div class="tags">
+                                <span class="badge bg-warning">Socket.io</span>
+                                <span class="badge bg-info">Real-time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1533813671695-c68dc53dc209?auto=format&fit=crop&w=500&q=80" alt="Movies">
+                            <div class="project-overlay">
+                                <a href="pages/project-9.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Movie Database</h5>
+                            <p class="text-muted small">TMDB API integration with filters</p>
+                            <div class="tags">
+                                <span class="badge bg-danger">API</span>
+                                <span class="badge bg-info">Search</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=500&q=80" alt="Music">
+                            <div class="project-overlay">
+                                <a href="pages/project-10.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Music Player</h5>
+                            <p class="text-muted small">Audio player with playlist management</p>
+                            <div class="tags">
+                                <span class="badge bg-success">HTML5</span>
+                                <span class="badge bg-primary">Audio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&q=80" alt="Gallery">
+                            <div class="project-overlay">
+                                <a href="pages/project-11.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Photo Gallery</h5>
+                            <p class="text-muted small">Lightbox with filter and sort options</p>
+                            <div class="tags">
+                                <span class="badge bg-info">Gallery</span>
+                                <span class="badge bg-warning">Lightbox</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 12: Calculator -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1453733190371-0a9bff68eca2?auto=format&fit=crop&w=500&q=80" alt="Calculator">
+                            <div class="project-overlay">
+                                <a href="pages/project-12.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Advanced Calculator</h5>
+                            <p class="text-muted small">Scientific calculator with history</p>
+                            <div class="tags">
+                                <span class="badge bg-secondary">JavaScript</span>
+                                <span class="badge bg-success">Functional</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 13: To-Do List -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=500&q=80" alt="To-Do">
+                            <div class="project-overlay">
+                                <a href="pages/project-13.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Advanced To-Do List</h5>
+                            <p class="text-muted small">Task management with local storage</p>
+                            <div class="tags">
+                                <span class="badge bg-info">LocalStorage</span>
+                                <span class="badge bg-warning">Persistent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 14: Weather Dashboard -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?auto=format&fit=crop&w=500&q=80" alt="Dashboard">
+                            <div class="project-overlay">
+                                <a href="pages/project-14.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Weather Dashboard</h5>
+                            <p class="text-muted small">Multi-city weather forecasting</p>
+                            <div class="tags">
+                                <span class="badge bg-danger">API</span>
+                                <span class="badge bg-success">Maps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 15: Recipe Finder -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=500&q=80" alt="Recipes">
+                            <div class="project-overlay">
+                                <a href="pages/project-15.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Recipe Finder</h5>
+                            <p class="text-muted small">Recipe search with ingredients</p>
+                            <div class="tags">
+                                <span class="badge bg-warning">API</span>
+                                <span class="badge bg-info">Search</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 16: Expense Tracker -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db13?auto=format&fit=crop&w=500&q=80" alt="Expenses">
+                            <div class="project-overlay">
+                                <a href="pages/project-16.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Expense Tracker</h5>
+                            <p class="text-muted small">Financial management with charts</p>
+                            <div class="tags">
+                                <span class="badge bg-danger">Finance</span>
+                                <span class="badge bg-success">Charts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 17: Quiz Application -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80" alt="Quiz">
+                            <div class="project-overlay">
+                                <a href="pages/project-17.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Interactive Quiz App</h5>
+                            <p class="text-muted small">Quiz with scoring and analytics</p>
+                            <div class="tags">
+                                <span class="badge bg-secondary">JavaScript</span>
+                                <span class="badge bg-info">Interactive</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 18: Countdown Timer -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=500&q=80" alt="Timer">
+                            <div class="project-overlay">
+                                <a href="pages/project-18.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Countdown Timer</h5>
+                            <p class="text-muted small">Event countdown with notifications</p>
+                            <div class="tags">
+                                <span class="badge bg-primary">Timer</span>
+                                <span class="badge bg-warning">Notifications</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 19: Email Newsletter -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80" alt="Newsletter">
+                            <div class="project-overlay">
+                                <a href="pages/project-19.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Email Newsletter</h5>
+                            <p class="text-muted small">Newsletter signup with validation</p>
+                            <div class="tags">
+                                <span class="badge bg-success">Form</span>
+                                <span class="badge bg-warning">Validation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 20: Memory Game -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1516214104703-3e061b0f666f?auto=format&fit=crop&w=500&q=80" alt="Game">
+                            <div class="project-overlay">
+                                <a href="pages/project-20.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Memory Game</h5>
+                            <p class="text-muted small">Brain-training card matching game</p>
+                            <div class="tags">
+                                <span class="badge bg-danger">Game</span>
+                                <span class="badge bg-secondary">Fun</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 21: Password Generator -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80" alt="Password">
+                            <div class="project-overlay">
+                                <a href="pages/project-21.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Password Generator</h5>
+                            <p class="text-muted small">Secure password generation tool</p>
+                            <div class="tags">
+                                <span class="badge bg-danger">Security</span>
+                                <span class="badge bg-warning">Utility</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 22: URL Shortener -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db13?auto=format&fit=crop&w=500&q=80" alt="URL">
+                            <div class="project-overlay">
+                                <a href="pages/project-22.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">URL Shortener</h5>
+                            <p class="text-muted small">Link shortening service with QR codes</p>
+                            <div class="tags">
+                                <span class="badge bg-info">API</span>
+                                <span class="badge bg-success">QR Code</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 23: Pomodoro Timer -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1487017159836-4e23f3b82460?auto=format&fit=crop&w=500&q=80" alt="Pomodoro">
+                            <div class="project-overlay">
+                                <a href="pages/project-23.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Pomodoro Timer</h5>
+                            <p class="text-muted small">Productivity timer with notifications</p>
+                            <div class="tags">
+                                <span class="badge bg-warning">Productivity</span>
+                                <span class="badge bg-primary">Timer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 24: Currency Converter -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80" alt="Currency">
+                            <div class="project-overlay">
+                                <a href="pages/project-24.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Currency Converter</h5>
+                            <p class="text-muted small">Real-time currency exchange rates</p>
+                            <div class="tags">
+                                <span class="badge bg-success">API</span>
+                                <span class="badge bg-danger">Finance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 25: Tic Tac Toe -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=500&q=80" alt="Game">
+                            <div class="project-overlay">
+                                <a href="pages/project-25.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Tic Tac Toe Game</h5>
+                            <p class="text-muted small">Classic game with AI opponent</p>
+                            <div class="tags">
+                                <span class="badge bg-secondary">Game</span>
+                                <span class="badge bg-warning">AI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 26: Bitcoin Tracker -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1516534775068-bb57e5e016bb?auto=format&fit=crop&w=500&q=80" alt="Crypto">
+                            <div class="project-overlay">
+                                <a href="pages/project-26.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Bitcoin Tracker</h5>
+                            <p class="text-muted small">Cryptocurrency price tracking</p>
+                            <div class="tags">
+                                <span class="badge bg-warning">Crypto</span>
+                                <span class="badge bg-danger">API</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 27: Code Editor -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80" alt="Code">
+                            <div class="project-overlay">
+                                <a href="pages/project-27.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Online Code Editor</h5>
+                            <p class="text-muted small">Live HTML/CSS/JS editor</p>
+                            <div class="tags">
+                                <span class="badge bg-info">Editor</span>
+                                <span class="badge bg-success">Live</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 28: Markdown Converter -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1487017159836-4e23f3b82460?auto=format&fit=crop&w=500&q=80" alt="Markdown">
+                            <div class="project-overlay">
+                                <a href="pages/project-28.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Markdown Converter</h5>
+                            <p class="text-muted small">Convert Markdown to HTML</p>
+                            <div class="tags">
+                                <span class="badge bg-primary">Parser</span>
+                                <span class="badge bg-secondary">Tools</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 29: Drawing App -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db13?auto=format&fit=crop&w=500&q=80" alt="Drawing">
+                            <div class="project-overlay">
+                                <a href="pages/project-29.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Drawing App</h5>
+                            <p class="text-muted small">HTML5 Canvas drawing application</p>
+                            <div class="tags">
+                                <span class="badge bg-danger">Canvas</span>
+                                <span class="badge bg-warning">Graphics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 30: Data Dashboard -->
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="project-card hover-lift">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="Dashboard">
+                            <div class="project-overlay">
+                                <a href="pages/project-30.html" class="btn btn-light btn-sm">View Details</a>
+                            </div>
+                        </div>
+                        <div class="project-body p-4">
+                            <h5 class="fw-bold">Data Analytics Dashboard</h5>
+                            <p class="text-muted small">Interactive charts and analytics</p>
+                            <div class="tags">
+                                <span class="badge bg-info">Charts</span>
+                                <span class="badge bg-success">Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 section-title">My Skills</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 text-center fade-up">
+                    <div class="skill-box hover-lift p-4">
+                        <i class="bi bi-file-code text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3 fw-bold">Front-end</h5>
+                        <p class="text-muted">HTML, CSS, JavaScript, React, Vue</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center fade-up">
+                    <div class="skill-box hover-lift p-4">
+                        <i class="bi bi-server text-success" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3 fw-bold">Back-end</h5>
+                        <p class="text-muted">Node.js, Express, Python, MongoDB</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center fade-up">
+                    <div class="skill-box hover-lift p-4">
+                        <i class="bi bi-stack text-warning" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3 fw-bold">Tools</h5>
+                        <p class="text-muted">Git, VS Code, Bootstrap, REST API</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center fade-up">
+                    <div class="skill-box hover-lift p-4">
+                        <i class="bi bi-gear text-danger" style="font-size: 3rem;"></i>
+                        <h5 class="mt-3 fw-bold">Other</h5>
+                        <p class="text-muted">Responsive Design, SEO, Performance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6 fade-up">
+                    <form id="contactForm" class="contact-form">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100 hover-lift">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section text-white py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Explore</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/topic-1.html" class="footer-link"><i class="bi bi-chevron-right"></i> Web Development</a></li>
+                        <li><a href="pages/topic-2.html" class="footer-link"><i class="bi bi-chevron-right"></i> JavaScript Advanced</a></li>
+                        <li><a href="pages/topic-3.html" class="footer-link"><i class="bi bi-chevron-right"></i> React Mastery</a></li>
+                        <li><a href="pages/topic-4.html" class="footer-link"><i class="bi bi-chevron-right"></i> CSS Animations</a></li>
+                        <li><a href="pages/topic-5.html" class="footer-link"><i class="bi bi-chevron-right"></i> Responsive Design</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Backend</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/topic-6.html" class="footer-link"><i class="bi bi-chevron-right"></i> Node.js</a></li>
+                        <li><a href="pages/topic-7.html" class="footer-link"><i class="bi bi-chevron-right"></i> Express.js</a></li>
+                        <li><a href="pages/topic-8.html" class="footer-link"><i class="bi bi-chevron-right"></i> Databases</a></li>
+                        <li><a href="pages/topic-9.html" class="footer-link"><i class="bi bi-chevron-right"></i> REST APIs</a></li>
+                        <li><a href="pages/topic-10.html" class="footer-link"><i class="bi bi-chevron-right"></i> Authentication</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Tools & Frameworks</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/topic-11.html" class="footer-link"><i class="bi bi-chevron-right"></i> Bootstrap</a></li>
+                        <li><a href="pages/topic-12.html" class="footer-link"><i class="bi bi-chevron-right"></i> Git & GitHub</a></li>
+                        <li><a href="pages/topic-13.html" class="footer-link"><i class="bi bi-chevron-right"></i> NPM & Webpack</a></li>
+                        <li><a href="pages/topic-14.html" class="footer-link"><i class="bi bi-chevron-right"></i> Debugging Tools</a></li>
+                        <li><a href="pages/topic-15.html" class="footer-link"><i class="bi bi-chevron-right"></i> Performance</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Resources</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/topic-16.html" class="footer-link"><i class="bi bi-chevron-right"></i> Learning Path</a></li>
+                        <li><a href="pages/topic-17.html" class="footer-link"><i class="bi bi-chevron-right"></i> Best Practices</a></li>
+                        <li><a href="pages/topic-18.html" class="footer-link"><i class="bi bi-chevron-right"></i> Code Snippets</a></li>
+                        <li><a href="pages/topic-19.html" class="footer-link"><i class="bi bi-chevron-right"></i> Web Components</a></li>
+                        <li><a href="pages/topic-20.html" class="footer-link"><i class="bi bi-chevron-right"></i> Future Tech</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Social Icons -->
+            <div class="text-center border-top pt-4">
+                <h5 class="fw-bold mb-3">Connect With Me</h5>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="https://github.com/nyetoro" target="_blank" class="social-icon hover-lift" title="GitHub Profile">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/nyetoro ime" target="_blank" class="social-icon hover-lift" title="LinkedIn Profile">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://twitter.com/Nyetoro ime" target="_blank" class="social-icon hover-lift" title="Twitter Profile">
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    <a href="https://facebook.com/nyetoro ime" target="_blank" class="social-icon hover-lift" title="Facebook Profile">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="https://wa.me/08146033339" target="_blank" class="social-icon hover-lift" title="WhatsApp Chat">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a href="#contact" class="social-icon hover-lift" title="Contact Form">
+                        <i class="bi bi-envelope"></i>
+                    </a>
+                    <a href="index.html" target="_blank" class="social-icon hover-lift" title="Personal Website">
+                        <i class="bi bi-globe"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 text-muted">
+                <p>&copy; 2026 DevPortfolio. All rights reserved. | Built with Bootstrap, CSS & JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
